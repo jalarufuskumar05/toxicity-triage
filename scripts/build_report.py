@@ -179,10 +179,15 @@ def blocks() -> list[tuple]:
               f"{lat['model_load_s']} s, once."))
 
     add(("h1", "5. How to run it"))
-    add(("p", "These are the README's commands. The script that builds this report copies them from the README, so they match exactly. In GitHub "
-              "Codespaces the same steps run automatically (`.devcontainer/devcontainer.json`) and the app opens on port 5000."))
+    add(("p", "These are the README's commands. The script that builds this report copies them from the README, so they match exactly."))
     add(("code", readme_commands()))
-    add(("p", "Then open http://localhost:5000. To repeat the tests: `pytest -v`, then `python scripts/collect_evidence.py`."))
+    add(("p", "Then open http://localhost:5000. To repeat the tests: `pytest -v`, then `python scripts/collect_evidence.py`. "
+              "A fresh clone set up with these commands passed all 15 tests with the internet switched off."))
+    add(("p", "**GitHub Codespaces.** The README's **Open in GitHub Codespaces** button builds the container from "
+              "`.devcontainer/devcontainer.json`, which installs the requirements, downloads and checks the model, and starts the app on "
+              "port 5000 with no manual steps. Figure 5 is from a codespace created that way: the model folder is in place, the app answers, "
+              "and the 15 tests pass on the codespace's CPU."))
+    add(("figure", "codespace_terminal", "Figure 5. The same repository running in GitHub Codespaces: model downloaded, app healthy, 15 tests passed.", 1.0))
     return B
 
 

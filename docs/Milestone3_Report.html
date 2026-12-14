@@ -51,7 +51,7 @@ shutil.make_archive(OUT_ROOT / &quot;triage-model&quot;, &quot;zip&quot;, EXPORT
 <h3>4.4 Time for one prediction on CPU</h3>
 <p>Intel(R) Core(TM) Ultra 5 125H, 8 PyTorch threads, Python 3.12.10, torch 2.15.0+cpu. After one warm-up call, 30 single-comment predictions took a median of <b>31.2 ms</b> (95th percentile 42.8 ms). With the word highlights, which add a backward pass, the median was 135.3 ms. Loading the model at start-up took 1.24 s, once.</p>
 <h2>5. How to run it</h2>
-<p>These are the README&#x27;s commands. The script that builds this report copies them from the README, so they match exactly. In GitHub Codespaces the same steps run automatically (<code>.devcontainer/devcontainer.json</code>) and the app opens on port 5000.</p>
+<p>These are the README&#x27;s commands. The script that builds this report copies them from the README, so they match exactly.</p>
 <pre>git clone https://github.com/jalarufuskumar05/toxicity-triage.git
 cd toxicity-triage
 python -m venv .venv
@@ -62,4 +62,6 @@ source .venv/bin/activate
 pip install -r requirements.txt
 python scripts/download_model.py
 python app.py</pre>
-<p>Then open http://localhost:5000. To repeat the tests: <code>pytest -v</code>, then <code>python scripts/collect_evidence.py</code>.</p></body></html>
+<p>Then open http://localhost:5000. To repeat the tests: <code>pytest -v</code>, then <code>python scripts/collect_evidence.py</code>. A fresh clone set up with these commands passed all 15 tests with the internet switched off.</p>
+<p><b>GitHub Codespaces.</b> The README&#x27;s <b>Open in GitHub Codespaces</b> button builds the container from <code>.devcontainer/devcontainer.json</code>, which installs the requirements, downloads and checks the model, and starts the app on port 5000 with no manual steps. Figure 5 is from a codespace created that way: the model folder is in place, the app answers, and the 15 tests pass on the codespace&#x27;s CPU.</p>
+<figure><img src="screenshots/codespace_terminal.png" class="wide"><figcaption>Figure 5. The same repository running in GitHub Codespaces: model downloaded, app healthy, 15 tests passed.</figcaption></figure></body></html>
