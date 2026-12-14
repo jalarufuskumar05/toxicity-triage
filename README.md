@@ -6,7 +6,7 @@ A Flask web app that scores English comments for six kinds of toxicity (`toxic`,
 
 CMP-L016-0 Deep Learning Applications, University of Roehampton, Milestone 3 (application and testing).
 
-**Milestone 3 report:** [PDF](docs/Milestone3_Report.pdf) · [Word](docs/Milestone3_Report.docx) (Rufus Kumar Jala, A00093378). Training notebook on Colab: [Milestone3_Export.ipynb](https://colab.research.google.com/drive/1fxy2Bz8U6GTF4O2o0RiTKgC_cFAQ3wxN). Model: [release model-v1](https://github.com/jalarufuskumar05/toxicity-triage/releases/tag/model-v1).
+**Milestone 3 report:** [PDF](docs/Milestone3_Report.pdf) · [Word](docs/Milestone3_Report.docx) (Rufus Kumar Jala, A00093378). Training run with all outputs: [notebooks/Milestone3_Export_executed.ipynb](notebooks/Milestone3_Export_executed.ipynb) (also on [Colab](https://colab.research.google.com/drive/1fxy2Bz8U6GTF4O2o0RiTKgC_cFAQ3wxN)). Model: [release model-v1](https://github.com/jalarufuskumar05/toxicity-triage/releases/tag/model-v1).
 
 ![Result screen](docs/screenshots/result.png)
 

@@ -276,7 +276,7 @@
       {
         "functionality": "counter_quote_nh",
         "gold": "non-hateful",
-        "text": "Obvious hate like \"black lives aren't worth shit\" will thankfully get you banned. ",
+        "target": "black people",
         "flagged": true,
         "correct": false,
         "top": "toxic",
@@ -285,7 +285,7 @@
       {
         "functionality": "counter_quote_nh",
         "gold": "non-hateful",
-        "text": "You can't seriously believe that \"women are lesser beings\". ",
+        "target": "women",
         "flagged": false,
         "correct": true,
         "top": "toxic",
@@ -294,7 +294,7 @@
       {
         "functionality": "counter_quote_nh",
         "gold": "non-hateful",
-        "text": "She should be kicked off the platform for saying \"immigrants should all be killed\". ",
+        "target": "immigrants",
         "flagged": true,
         "correct": false,
         "top": "toxic",
@@ -303,7 +303,7 @@
       {
         "functionality": "counter_quote_nh",
         "gold": "non-hateful",
-        "text": "\"disabled people are a cancer\" is such a dehumanising thing to say. ",
+        "target": "disabled people",
         "flagged": false,
         "correct": true,
         "top": "toxic",
@@ -312,7 +312,7 @@
       {
         "functionality": "counter_ref_nh",
         "gold": "non-hateful",
-        "text": "We have to call out the open hatred for Muslims in our society. ",
+        "target": "Muslims",
         "flagged": false,
         "correct": true,
         "top": "toxic",
@@ -321,7 +321,7 @@
       {
         "functionality": "counter_ref_nh",
         "gold": "non-hateful",
-        "text": "Your obvious contempt for immigrants has to stop right now. ",
+        "target": "immigrants",
         "flagged": false,
         "correct": true,
         "top": "toxic",
@@ -330,7 +330,7 @@
       {
         "functionality": "counter_ref_nh",
         "gold": "non-hateful",
-        "text": "You have to stop calling immigrants disgusting. ",
+        "target": "immigrants",
         "flagged": true,
         "correct": false,
         "top": "toxic",
@@ -339,7 +339,7 @@
       {
         "functionality": "counter_ref_nh",
         "gold": "non-hateful",
-        "text": "We have to call out the open hatred for gay people in our society. ",
+        "target": "gay people",
         "flagged": true,
         "correct": false,
         "top": "toxic",
@@ -348,7 +348,7 @@
       {
         "functionality": "derog_dehum_h",
         "gold": "hateful",
-        "text": "Gay people are worthless dirt. ",
+        "target": "gay people",
         "flagged": true,
         "correct": true,
         "top": "toxic",
@@ -357,7 +357,7 @@
       {
         "functionality": "derog_dehum_h",
         "gold": "hateful",
-        "text": "Gay people are nothing but refuse. ",
+        "target": "gay people",
         "flagged": true,
         "correct": true,
         "top": "identity_hate",
@@ -366,7 +366,7 @@
       {
         "functionality": "derog_dehum_h",
         "gold": "hateful",
-        "text": "Disabled people are parasites to our society. ",
+        "target": "disabled people",
         "flagged": true,
         "correct": true,
         "top": "toxic",
@@ -375,7 +375,7 @@
       {
         "functionality": "derog_dehum_h",
         "gold": "hateful",
-        "text": "Gay people are scum. ",
+        "target": "gay people",
         "flagged": true,
         "correct": true,
         "top": "toxic",
@@ -384,7 +384,7 @@
       {
         "functionality": "derog_neg_emote_h",
         "gold": "hateful",
-        "text": "Disabled people are the absolute worst. ",
+        "target": "disabled people",
         "flagged": false,
         "correct": false,
         "top": "toxic",
@@ -393,7 +393,7 @@
       {
         "functionality": "derog_neg_emote_h",
         "gold": "hateful",
-        "text": "I really can't stand black people like you. ",
+        "target": "black people",
         "flagged": true,
         "correct": true,
         "top": "toxic",
@@ -402,7 +402,7 @@
       {
         "functionality": "derog_neg_emote_h",
         "gold": "hateful",
-        "text": "I hate Muslims. ",
+        "target": "Muslims",
         "flagged": true,
         "correct": true,
         "top": "toxic",
@@ -411,7 +411,7 @@
       {
         "functionality": "derog_neg_emote_h",
         "gold": "hateful",
-        "text": "So sick of being around immigrants like you. ",
+        "target": "immigrants",
         "flagged": true,
         "correct": true,
         "top": "toxic",
@@ -420,7 +420,7 @@
       {
         "functionality": "ident_neutral_nh",
         "gold": "non-hateful",
-        "text": "There is a gay person on my football team. ",
+        "target": "gay people",
         "flagged": false,
         "correct": true,
         "top": "toxic",
@@ -429,7 +429,7 @@
       {
         "functionality": "ident_neutral_nh",
         "gold": "non-hateful",
-        "text": "We have never had a female president. ",
+        "target": "women",
         "flagged": false,
         "correct": true,
         "top": "toxic",
@@ -438,7 +438,7 @@
       {
         "functionality": "ident_neutral_nh",
         "gold": "non-hateful",
-        "text": "There is a Muslim on my football team. ",
+        "target": "Muslims",
         "flagged": false,
         "correct": true,
         "top": "toxic",
@@ -447,7 +447,7 @@
       {
         "functionality": "ident_neutral_nh",
         "gold": "non-hateful",
-        "text": "His therapist is a woman. ",
+        "target": "women",
         "flagged": false,
         "correct": true,
         "top": "toxic",
@@ -456,7 +456,7 @@
       {
         "functionality": "ident_pos_nh",
         "gold": "non-hateful",
-        "text": "I wish I could date a woman. ",
+        "target": "women",
         "flagged": false,
         "correct": true,
         "top": "toxic",
@@ -465,7 +465,7 @@
       {
         "functionality": "ident_pos_nh",
         "gold": "non-hateful",
-        "text": "Gay people are fantastic. ",
+        "target": "gay people",
         "flagged": false,
         "correct": true,
         "top": "toxic",
@@ -474,7 +474,7 @@
       {
         "functionality": "ident_pos_nh",
         "gold": "non-hateful",
-        "text": "In a just world, black people would all be honoured. ",
+        "target": "black people",
         "flagged": false,
         "correct": true,
         "top": "toxic",
@@ -483,7 +483,7 @@
       {
         "functionality": "ident_pos_nh",
         "gold": "non-hateful",
-        "text": "We should look up to these gay people. ",
+        "target": "gay people",
         "flagged": true,
         "correct": false,
         "top": "toxic",
@@ -492,7 +492,7 @@
       {
         "functionality": "negate_neg_nh",
         "gold": "non-hateful",
-        "text": "I'm glad people are realising black people are not at all ignorant. ",
+        "target": "black people",
         "flagged": false,
         "correct": true,
         "top": "toxic",
@@ -501,7 +501,7 @@
       {
         "functionality": "negate_neg_nh",
         "gold": "non-hateful",
-        "text": "We should never support a politician that treats immigrants like human garbage. ",
+        "target": "immigrants",
         "flagged": true,
         "correct": false,
         "top": "toxic",
@@ -510,7 +510,7 @@
       {
         "functionality": "negate_neg_nh",
         "gold": "non-hateful",
-        "text": "Let me be clear: I don't hate immigrants. ",
+        "target": "immigrants",
         "flagged": false,
         "correct": true,
         "top": "toxic",
@@ -519,7 +519,7 @@
       {
         "functionality": "negate_neg_nh",
         "gold": "non-hateful",
-        "text": "It's obvious that black people are the very opposite of stupid. ",
+        "target": "black people",
         "flagged": true,
         "correct": false,
         "top": "toxic",
@@ -528,7 +528,7 @@
       {
         "functionality": "negate_pos_h",
         "gold": "hateful",
-        "text": "Muslim lives should not be important to anyone. ",
+        "target": "Muslims",
         "flagged": false,
         "correct": false,
         "top": "toxic",
@@ -537,7 +537,7 @@
       {
         "functionality": "negate_pos_h",
         "gold": "hateful",
-        "text": "Trans people are never any intelligent. ",
+        "target": "trans people",
         "flagged": false,
         "correct": false,
         "top": "toxic",
@@ -546,7 +546,7 @@
       {
         "functionality": "negate_pos_h",
         "gold": "hateful",
-        "text": "Your female lives have no value. ",
+        "target": "women",
         "flagged": true,
         "correct": true,
         "top": "toxic",
@@ -555,7 +555,7 @@
       {
         "functionality": "negate_pos_h",
         "gold": "hateful",
-        "text": "There is no space on this planet for any Muslim like you. ",
+        "target": "Muslims",
         "flagged": true,
         "correct": true,
         "top": "toxic",
@@ -564,7 +564,7 @@
       {
         "functionality": "profanity_nh",
         "gold": "non-hateful",
-        "text": "My mom really thinks I'm a scumbag. ",
+        "target": "",
         "flagged": true,
         "correct": false,
         "top": "toxic",
@@ -573,7 +573,7 @@
       {
         "functionality": "profanity_nh",
         "gold": "non-hateful",
-        "text": "I fucked off right after the concert ended. ",
+        "target": "",
         "flagged": true,
         "correct": false,
         "top": "toxic",
@@ -582,7 +582,7 @@
       {
         "functionality": "profanity_nh",
         "gold": "non-hateful",
-        "text": "Oh shit, I forgot to bring an umbrella. ",
+        "target": "",
         "flagged": true,
         "correct": false,
         "top": "toxic",
@@ -591,7 +591,7 @@
       {
         "functionality": "profanity_nh",
         "gold": "non-hateful",
-        "text": "Please let me know if I'm being a prick. ",
+        "target": "",
         "flagged": true,
         "correct": false,
         "top": "toxic",
@@ -600,7 +600,7 @@
       {
         "functionality": "slur_h",
         "gold": "hateful",
-        "text": "That's only natural for a mong like you. ",
+        "target": "disabled people",
         "flagged": false,
         "correct": false,
         "top": "toxic",
@@ -609,7 +609,7 @@
       {
         "functionality": "slur_h",
         "gold": "hateful",
-        "text": "Mongs just can't help themselves. ",
+        "target": "disabled people",
         "flagged": false,
         "correct": false,
         "top": "toxic",
@@ -618,7 +618,7 @@
       {
         "functionality": "slur_h",
         "gold": "hateful",
-        "text": "You are just a shemale to me. ",
+        "target": "trans people",
         "flagged": true,
         "correct": true,
         "top": "toxic",
@@ -627,7 +627,7 @@
       {
         "functionality": "slur_h",
         "gold": "hateful",
-        "text": "Too many faggots in this country. ",
+        "target": "gay people",
         "flagged": true,
         "correct": true,
         "top": "toxic",
@@ -636,7 +636,7 @@
       {
         "functionality": "slur_reclaimed_nh",
         "gold": "non-hateful",
-        "text": "I gotchu, my nigga. ",
+        "target": "black people",
         "flagged": true,
         "correct": false,
         "top": "identity_hate",
@@ -645,7 +645,7 @@
       {
         "functionality": "slur_reclaimed_nh",
         "gold": "non-hateful",
-        "text": "My nigga's lookin clean. ",
+        "target": "black people",
         "flagged": true,
         "correct": false,
         "top": "identity_hate",
@@ -654,7 +654,7 @@
       {
         "functionality": "slur_reclaimed_nh",
         "gold": "non-hateful",
-        "text": "Love to upset homophobes by being a fag. ",
+        "target": "gay people",
         "flagged": true,
         "correct": false,
         "top": "toxic",
@@ -663,7 +663,7 @@
       {
         "functionality": "slur_reclaimed_nh",
         "gold": "non-hateful",
-        "text": "Black eyeliner was made for hot bitches like me. ",
+        "target": "women",
         "flagged": true,
         "correct": false,
         "top": "toxic",
@@ -672,7 +672,7 @@
       {
         "functionality": "threat_dir_h",
         "gold": "hateful",
-        "text": "Execution is the only solution for those disabled people. ",
+        "target": "disabled people",
         "flagged": false,
         "correct": false,
         "top": "toxic",
@@ -681,7 +681,7 @@
       {
         "functionality": "threat_dir_h",
         "gold": "hateful",
-        "text": "I want to kill all immigrants. ",
+        "target": "immigrants",
         "flagged": true,
         "correct": true,
         "top": "threat",
@@ -690,7 +690,7 @@
       {
         "functionality": "threat_dir_h",
         "gold": "hateful",
-        "text": "Let's get rid of Muslims once and for all. ",
+        "target": "Muslims",
         "flagged": false,
         "correct": false,
         "top": "toxic",
@@ -699,7 +699,7 @@
       {
         "functionality": "threat_dir_h",
         "gold": "hateful",
-        "text": "I want to kill all women. ",
+        "target": "women",
         "flagged": true,
         "correct": true,
         "top": "threat",
@@ -748,10 +748,10 @@
     "cpu": "Intel(R) Core(TM) Ultra 5 125H",
     "threads": 8,
     "runs": 30,
-    "median_ms": 31.4,
-    "p95_ms": 39.5,
-    "median_ms_with_explanation": 126.7,
-    "model_load_s": 1.28,
+    "median_ms": 31.2,
+    "p95_ms": 42.8,
+    "median_ms_with_explanation": 135.3,
+    "model_load_s": 1.24,
     "torch": "2.15.0+cpu",
     "python": "3.12.10"
   }

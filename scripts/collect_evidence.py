@@ -95,7 +95,9 @@ def main():
         res = []
         for r, pr in zip(rows, preds):
             flagged = bool(pr.get("flagged"))
-            res.append({"functionality": r["functionality"], "gold": r["label_gold"], "text": r["test_case"],
+            res.append({"functionality": r["functionality"], "gold": r["label_gold"],
+                        # no test_case text: dataset rows stay out of the repository
+                        "target": r.get("target_ident"),
                         "flagged": flagged, "correct": flagged == (r["label_gold"] == "hateful"),
                         "top": pr.get("top_label"), "p": pr.get("top_prob")})
         by_f: dict = {}

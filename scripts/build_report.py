@@ -27,6 +27,7 @@ CFG = json.loads((MODEL_DIR / "inference_config.json").read_text(encoding="utf-8
 MANIFEST = json.loads((ROOT / "model_manifest.json").read_text(encoding="utf-8"))
 REPO = "https://github.com/jalarufuskumar05/toxicity-triage"
 COLAB = MANIFEST.get("colab", "")
+EXECUTED_NB = "notebooks/Milestone3_Export_executed.ipynb"  # downloaded from Colab after the run
 AUTHOR, STUDENT_ID = "Rufus Kumar Jala", "A00093378"
 LABELS = EV["parity"]["labels"]
 SHORT = {"toxic": "tox", "severe_toxic": "sev", "obscene": "obs", "threat": "thr", "insult": "ins", "identity_hate": "idh"}
@@ -248,7 +249,8 @@ def header_html() -> str:
     return (f"<h1>Milestone 3: the application and its testing</h1>"
             f'<p class="meta"><b>{AUTHOR}</b> · {STUDENT_ID} · CMP-L016-0 Deep Learning Applications · University of Roehampton · December 2026<br>'
             f"Project: Triage, a toxic comment review assistant (RoBERTa-base, Flask)<br>"
-            f'Repository: <a href="{REPO}">{REPO}</a>{colab}</p>')
+            f'Repository: <a href="{REPO}">{REPO}</a>{colab}<br>'
+            f"Training run with its outputs: <code>{EXECUTED_NB}</code></p>")
 
 
 # --------------------------------------------------------------------------- Word
@@ -326,7 +328,8 @@ def to_docx(B, path: Path):
     m.add_run(f" · {STUDENT_ID} · CMP-L016-0 Deep Learning Applications · University of Roehampton · December 2026")
     m2 = doc.add_paragraph(); m2.add_run("Project: Triage, a toxic comment review assistant (RoBERTa-base, Flask)")
     m3 = doc.add_paragraph(); m3.add_run("Repository: " + REPO + (f"   ·   Colab notebook: {COLAB}" if COLAB else ""))
-    for p in (m, m2, m3):
+    m4 = doc.add_paragraph(); m4.add_run(f"Training run with its outputs: {EXECUTED_NB}")
+    for p in (m, m2, m3, m4):
         p.paragraph_format.space_after = Pt(1)
         for rr in p.runs:
             rr.font.size = Pt(9.5)

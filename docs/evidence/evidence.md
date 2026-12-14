@@ -55,4 +55,4 @@ HateCheck sample: 48 cases, accuracy 0.542
 
 ## CPU latency
 
-Intel(R) Core(TM) Ultra 5 125H, 8 threads, torch 2.15.0+cpu: median **31.4 ms** per prediction (p95 39.5 ms, 30 runs after one warm-up); with word highlights 126.7 ms; model load 1.28 s.
+Intel(R) Core(TM) Ultra 5 125H, 8 threads, torch 2.15.0+cpu: median **31.2 ms** per prediction (p95 42.8 ms, 30 runs after one warm-up); with word highlights 135.3 ms; model load 1.24 s.
