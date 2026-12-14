@@ -30,6 +30,11 @@ def index():
                            cfg=p.cfg)
 
 
+@app.get("/favicon.ico")
+def favicon():
+    return app.send_static_file("img/favicon.svg")
+
+
 @app.get("/health")
 def health():
     p = get_predictor()

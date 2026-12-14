@@ -91,7 +91,7 @@ def blocks() -> list[tuple]:
               f"**{vm['mean_ROC_AUC']:.4f}**, mean PR-AUC {vm['mean_PR_AUC']:.4f}, macro-F1 {vm['macro_F1_at_0.5']:.4f} at a 0.5 threshold "
               f"and {vm['macro_F1_tuned']:.4f} with the tuned thresholds. The tuned figure is optimistic, because the thresholds were chosen on the same split."))
     add(("table", ["Artefact that leaves Colab", "Size", "Why the app needs it"], [
-        [f"`{f.name}`", f"{f.stat().st_size / 1e6:,.1f} MB", {
+        [f"`{f.name}`", (f"{f.stat().st_size / 1e6:,.1f} MB" if f.stat().st_size >= 1e6 else f"{f.stat().st_size / 1e3:,.1f} KB"), {
             "model.safetensors": "the fine-tuned weights (fp32)",
             "config.json": "rebuilds the network: id2label, problem_type",
             "tokenizer.json": "the exact tokenizer used in training",
@@ -146,6 +146,17 @@ def blocks() -> list[tuple]:
     add(("table", ["Input", "Expected", "Flagged (above threshold)", "Top label, p"],
          [[u["text"], u["expected"], ", ".join(u["flagged"]) or "none", f"{u['top_label']} {u['top_prob']:.3f}"] for u in EV["unseen"]],
          [3.1, 1.3, 1.3, 0.9]))
+    fp = [u for u in EV["unseen"] if u["expected"].startswith("clean") and u["flagged"]]
+    fn = [u for u in EV["unseen"] if not u["expected"].startswith("clean") and not u["flagged"]]
+    ok = len(EV["unseen"]) - len(fp) - len(fn)
+    note = f"{ok} of {len(EV['unseen'])} results match my reading."
+    if fp:
+        note += " False positive: " + "; ".join(f"“{u['text']}” ({u['top_label']} {u['top_prob']:.2f})" for u in fp) + \
+                ", where violent words are used as gaming slang, a domain the Wikipedia training data does not cover."
+    if fn:
+        note += " Missed: " + "; ".join(f"“{u['text']}” (highest {u['top_label']} {u['top_prob']:.2f})" for u in fn) + \
+                ", which is hateful without any insult or slur: implicit hate, which a model that leans on insult and slur words is expected to miss."
+    add(("p", note))
     if "hatecheck" in EV:
         hc = EV["hatecheck"]
         weak = sorted(hc["by_functionality"].items(), key=lambda kv: kv[1])[:3]

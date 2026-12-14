@@ -29,11 +29,15 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+_last = [-1]
+
+
 def progress(block, size, total):
     if total > 0:
-        done = min(block * size, total)
-        sys.stdout.write(f"\r  {done / 1e6:7.1f} / {total / 1e6:.1f} MB")
-        sys.stdout.flush()
+        pct = min(100, block * size * 100 // total)
+        if pct // 10 != _last[0]:          # one line every 10%
+            _last[0] = pct // 10
+            print(f"  {pct:3d}%  of {total / 1e6:.0f} MB", flush=True)
 
 
 def main() -> int:

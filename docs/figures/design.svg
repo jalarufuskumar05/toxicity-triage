@@ -1,0 +1,16 @@
+<svg viewBox="0 0 760 150" width="1520" height="300" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="11">
+<rect width="760" height="150" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15171c"/></marker></defs>
+<g stroke="#15171c" stroke-width="1.3" fill="#fff">
+<rect x="5" y="20" width="160" height="72" rx="8"/><rect x="200" y="20" width="160" height="72" rx="8"/>
+<rect x="395" y="20" width="170" height="72" rx="8" fill="#eef2ff"/><rect x="600" y="20" width="155" height="72" rx="8" fill="#f2efe7"/></g>
+<g stroke="#15171c" stroke-width="1.3" marker-end="url(#a)"><line x1="165" y1="48" x2="198" y2="48"/><line x1="360" y1="48" x2="393" y2="48"/><line x1="565" y1="48" x2="598" y2="48"/></g>
+<g stroke="#888" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#a)"><line x1="598" y1="68" x2="567" y2="68"/><line x1="393" y1="68" x2="362" y2="68"/><line x1="198" y1="68" x2="167" y2="68"/></g>
+<g font-weight="700" font-size="12" fill="#15171c"><text x="15" y="40">Browser</text><text x="210" y="40">Flask route</text><text x="405" y="40">Inference module</text><text x="610" y="40">Model</text></g>
+<g fill="#444"><text x="15" y="58">templates/index.html</text><text x="15" y="72">static/js/app.js, css</text><text x="15" y="86">fetch() JSON / upload</text>
+<text x="210" y="58">app.py</text><text x="210" y="72">/api/predict, /api/batch</text><text x="210" y="86">checks input, no model code</text>
+<text x="405" y="58">inference.py: validate, strip</text><text x="405" y="72">tokenise (128), sigmoid,</text><text x="405" y="86">thresholds, word saliency</text>
+<text x="610" y="58">model/ (loaded once,</text><text x="610" y="72">local_files_only, CPU,</text><text x="610" y="86">fp32 RoBERTa-base)</text></g>
+<text x="5" y="118" fill="#444">Solid arrows: request (text or CSV). Dashed arrows: response (six probabilities, flagged labels, risk, highlighted words, or an error message).</text>
+<text x="5" y="136" fill="#444">The route never touches the model; the inference module never touches HTTP. The tests and the evidence script use the same module.</text>
+</svg>

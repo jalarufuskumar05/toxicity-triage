@@ -45,6 +45,19 @@ class Prediction:
         return self.__dict__
 
 
+HIGH_RISK = 0.95  # a flagged label at or above this probability -> "high"; same rule in static/js/app.js
+
+
+def risk_level(probs: dict[str, float], flagged: list[str]) -> str:
+    """low: nothing above its threshold; medium: flagged; high: a flagged label at >= 0.95,
+    or two or more labels flagged at once."""
+    if not flagged:
+        return "low"
+    if len(flagged) >= 2 or max(probs[l] for l in flagged) >= HIGH_RISK:
+        return "high"
+    return "medium"
+
+
 def clean_text(text) -> str:
     """Same preprocessing as the training notebook: fill missing, strip whitespace."""
     if text is None:
@@ -95,9 +108,7 @@ class Predictor:
         probs = {lab: round(float(v), 4) for lab, v in zip(self.labels, p)}
         flagged = [lab for lab in self.labels if probs[lab] >= self.thresholds[lab]]
         top = max(probs, key=probs.get)
-        # Risk = how far the strongest label is above its own threshold.
-        ratio = max(probs[l] / max(self.thresholds[l], 1e-6) for l in self.labels)
-        risk = "high" if ratio >= 2 or probs[top] >= 0.8 else "medium" if flagged else "low"
+        risk = risk_level(probs, flagged)
         return Prediction(text, probs, flagged, top, probs[top], risk, round(ms, 1))
 
     def predict(self, text, explain: bool = True) -> Prediction:

@@ -140,13 +140,15 @@
     ok.forEach((r) => {
       r._flags = labels.filter((l) => r.probs[l] >= thr[l]);
       r._score = score(r);
-      r._risk = r._score >= 2 ? "high" : r._flags.length ? "medium" : "low";
+      // same rule as inference.risk_level
+      r._risk = !r._flags.length ? "low"
+        : (r._flags.length >= 2 || Math.max(...r._flags.map((l) => r.probs[l])) >= 0.95) ? "high" : "medium";
       r._top = labels.reduce((a, b) => (r.probs[a] / thr[a] >= r.probs[b] / thr[b] ? a : b));
     });
     ok.sort((a, b) => b._score - a._score);
     const bad = rows.filter((r) => r.error);
     const n = ok.filter((r) => r._flags.length).length;
-    summary.innerHTML = `<b>${n}</b> of ${ok.length} comments flagged for review${bad.length ? ` · ${bad.length} rows skipped` : ""}`;
+    summary.innerHTML = `<b>${n}</b> of ${ok.length} comments flagged for review${bad.length ? ` · ${bad.length} ${bad.length === 1 ? "row" : "rows"} skipped` : ""}`;
     tbody.innerHTML = ok.map((r, i) => `<tr style="animation-delay:${Math.min(i, 20) * 25}ms">
         <td class="muted">${r.row}</td><td>${esc(r.text)}</td>
         <td>${r._flags.length ? r._flags.map(pretty).join(", ") : `<span class="muted">${pretty(r._top)}</span>`}</td>
