@@ -1,5 +1,7 @@
 # Triage: a toxic comment review assistant
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/jalarufuskumar05/toxicity-triage?quickstart=1)
+
 A Flask web app that scores English comments for six kinds of toxicity (`toxic`, `severe_toxic`, `obscene`, `threat`, `insult`, `identity_hate`), highlights the words that drove the score, and sorts an uploaded thread into a review queue, worst first. The model is RoBERTa-base fine-tuned on the Jigsaw Toxic Comment Classification data. It runs on a laptop CPU with no internet connection once the model is downloaded.
 
 **It is a triage aid for human moderators, not an automatic filter.** It was trained on Wikipedia talk-page comments, so slang, reclaimed words, dialect and quotations can be misread.
@@ -16,7 +18,9 @@ CMP-L016-0 Deep Learning Applications, University of Roehampton, Milestone 3 (ap
 
 ### Option A: GitHub Codespaces (nothing to install)
 
-1. On this repository's page, click **Code → Codespaces → Create codespace on main**.
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/jalarufuskumar05/toxicity-triage?quickstart=1)
+
+1. Click the button above (or, on this repository's page, **Code → Codespaces → Create codespace on main**).
 2. Wait for setup to finish. It installs the requirements, downloads the model, and starts the app.
 3. Open the **Ports** tab and click the globe icon next to port 5000.
 
