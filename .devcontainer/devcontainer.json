@@ -1,0 +1,15 @@
+{
+  "name": "Triage – toxic comment review assistant",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "hostRequirements": { "cpus": 2, "memory": "8gb" },
+  "postCreateCommand": "pip install -r requirements.txt && python scripts/download_model.py",
+  "postAttachCommand": { "app": "python app.py" },
+  "forwardPorts": [5000],
+  "portsAttributes": {
+    "5000": { "label": "Triage app", "onAutoForward": "openBrowser" }
+  },
+  "customizations": {
+    "codespaces": { "openFiles": ["README.md"] },
+    "vscode": { "extensions": ["ms-python.python", "ms-toolsai.jupyter"] }
+  }
+}

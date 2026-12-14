@@ -1,0 +1,27 @@
+# environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# model artefacts: too large for git, published as a GitHub Release asset
+model/
+checkpoints/
+triage-model.zip
+*.safetensors
+*.pt
+*.bin
+
+# datasets are never committed
+data/
+*.zip
+*.parquet
+train.csv
+test.csv
+test_labels.csv
+
+.DS_Store
+Thumbs.db
+desktop.ini

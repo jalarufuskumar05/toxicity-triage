@@ -1,0 +1,8 @@
+# Extra packages for running the export notebook locally and fetching HateCheck.
+-r requirements.txt
+datasets==5.2.0
+pandas==3.1.2
+scikit-learn==1.10.0
+nbformat==5.11.1
+nbconvert==7.18.0
+ipykernel==7.4.0

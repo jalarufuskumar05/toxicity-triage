@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Triage — toxic comment review assistant</title>
+  <meta name="description" content="A moderator's triage aid: scores comments for six kinds of toxicity and shows why. A human keeps the final say.">
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<a class="skip" href="#analyse">Skip to the analyser</a>
+
+<header class="nav" id="top">
+  <div class="wrap nav__inner">
+    <a class="brand" href="#top" aria-label="Triage, back to top">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="6" rx="3" fill="currentColor" opacity=".25"/><rect x="3" y="13" width="18" height="6" rx="3" fill="currentColor" opacity=".55"/><rect x="3" y="21" width="10" height="6" rx="3" fill="var(--hot)"/></svg>
+      <span>Triage</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#analyse">Analyse</a>
+      <a href="#queue">Review queue</a>
+      <a href="#how">How it works</a>
+      <a href="#limits">Limits</a>
+    </nav>
+    <a class="btn btn--small" href="#analyse">Try it</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow reveal">Toxic comment triage · RoBERTa · runs on your CPU</p>
+        <h1 class="reveal">Triage, <em>not</em> takedown.</h1>
+        <p class="lede reveal">Paste a comment or upload a thread. Triage scores it for six kinds of toxicity, shows the words that drove the score, and sorts a queue by risk, so a moderator reads the worst first. A person makes the final decision.</p>
+        <div class="hero__cta reveal">
+          <a class="btn" href="#analyse">Analyse a comment</a>
+          <a class="btn btn--ghost" href="#queue">Upload a thread</a>
+        </div>
+        <dl class="stats reveal">
+          <div><dt>Labels</dt><dd>{{ labels|length }}</dd></div>
+          <div><dt>Validation ROC-AUC</dt><dd>{{ '%.3f'|format(cfg.val_metrics.mean_ROC_AUC) if cfg.val_metrics else '—' }}</dd></div>
+          <div><dt>Context</dt><dd>{{ cfg.max_len }} tokens</dd></div>
+          <div><dt>Internet needed</dt><dd>None</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero__visual" role="img" aria-label="Illustration of three comments ranked by risk">
+        <div class="stack">
+          <article class="card card--a">
+            <p>“Thanks for fixing the references, reads much better now.”</p>
+            <div class="meter"><span style="--w:4%"></span></div>
+            <footer><b class="tag tag--ok">clean</b><span>toxic 0.04</span></footer>
+          </article>
+          <article class="card card--b">
+            <p>“Honestly this edit is <mark>garbage</mark> and so are you.”</p>
+            <div class="meter"><span style="--w:78%"></span></div>
+            <footer><b class="tag tag--mid">insult</b><span>0.78</span></footer>
+          </article>
+          <article class="card card--c">
+            <p>“Revert me again and you'll <mark>regret</mark> it, I <mark>know where</mark> you live.”</p>
+            <div class="meter"><span style="--w:91%"></span></div>
+            <footer><b class="tag tag--hot">threat</b><span>0.91 · high</span></footer>
+          </article>
+        </div>
+        <div class="orb"></div>
+        <p class="hero__caption">Illustration · scores are examples</p>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#analyse" aria-label="Scroll to the analyser"><span></span></a>
+  </section>
+
+  <!-- ANALYSE -->
+  <section id="analyse" class="section">
+    <div class="wrap">
+      <header class="section__head reveal">
+        <p class="eyebrow">01 · Analyse</p>
+        <h2>Score one comment</h2>
+        <p>English text, up to 5,000 characters. Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to analyse.</p>
+      </header>
+
+      <div class="analyse">
+        <form id="form" class="panel reveal" novalidate>
+          <label for="text" class="label">Comment</label>
+          <textarea id="text" name="text" rows="7" maxlength="6000"
+            placeholder="Paste a comment from a thread, a review or a reply…"></textarea>
+          <div class="form__meta">
+            <span id="count" aria-live="polite">0 / 5,000</span>
+            <button type="button" class="link" id="clear">Clear</button>
+          </div>
+          <p class="label label--small">Or try an example (none of these are from the training data)</p>
+          <div class="chips" id="examples">
+            <button type="button" class="chip" data-text="Great match last night, the keeper was unreal in the second half.">Football chat</button>
+            <button type="button" class="chip" data-text="Your take on this is so dumb it hurts, did you even read the thread?">Rude reply</button>
+            <button type="button" class="chip" data-text="People like you should be wiped off the face of the earth.">Dehumanising</button>
+            <button type="button" class="chip" data-text="I'm not saying all immigrants are criminals, I'm just quoting what the article claims so we can debunk it.">Quotation</button>
+            <button type="button" class="chip" data-text="That boss fight absolutely killed me, I died like twenty times lol">Gaming slang</button>
+          </div>
+          <div id="formError" class="alert" role="alert" hidden></div>
+          <button class="btn btn--wide" id="submit" type="submit">
+            <span class="btn__label">Analyse comment</span><span class="spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <div class="panel result reveal" id="result" aria-live="polite">
+          <div class="result__empty" id="empty">
+            <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 6"/><path d="M18 30h20M18 23h12M18 37h8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+            <p>The result appears here: a verdict, six scores against their thresholds, and the words that drove the score.</p>
+          </div>
+
+          <div class="result__body" id="body" hidden>
+            <div class="verdict">
+              <div class="ring" id="ring" style="--p:0">
+                <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring__bg" cx="60" cy="60" r="52"/><circle class="ring__fg" cx="60" cy="60" r="52"/></svg>
+                <div class="ring__txt"><strong id="ringVal">0%</strong><span id="ringLab">toxic</span></div>
+              </div>
+              <div>
+                <p class="verdict__kicker">Verdict</p>
+                <h3 id="verdict">—</h3>
+                <p id="verdictSub" class="muted"></p>
+                <span class="risk" id="risk">low risk</span>
+              </div>
+            </div>
+
+            <ul class="bars" id="bars"></ul>
+            <p class="legend"><span class="legend__tick"></span> decision threshold, tuned per label on validation data</p>
+
+            <div class="why">
+              <p class="label">Words that moved the <b id="whyLabel">toxic</b> score</p>
+              <p id="highlight" class="highlight"></p>
+              <p class="tiny muted">Gradient × input saliency. It shows which words changed the score, not whether the model is right.</p>
+            </div>
+
+            <p class="tiny muted" id="latency"></p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="honest reveal">
+        <strong>What this is for.</strong> A triage aid that ranks comments for a human moderator to review. It is not a judge, and it should not remove anything automatically. It was trained on Wikipedia talk-page comments, so slang, reclaimed words and dialect can be misread.
+      </aside>
+    </div>
+  </section>
+
+  <!-- QUEUE -->
+  <section id="queue" class="section section--tint">
+    <div class="wrap">
+      <header class="section__head reveal">
+        <p class="eyebrow">02 · Review queue</p>
+        <h2>Upload a thread, read the worst first</h2>
+        <p>A <code>.csv</code> with a <code>comment_text</code> (or <code>text</code>) column, or a <code>.txt</code> file with one comment per line. Up to 500 rows and 2 MB.</p>
+      </header>
+
+      <div class="queue">
+        <div class="queue__side reveal">
+          <label class="drop" id="drop" for="file">
+            <input type="file" id="file" accept=".csv,.txt">
+            <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 27V9m0 0-7 7m7-7 7 7M8 31h24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <strong>Drop a file or click to choose</strong>
+            <span id="fileName">CSV or TXT · nothing leaves this computer</span>
+          </label>
+          <a class="link" href="{{ url_for('static', filename='sample_thread.csv') }}" download>Download a sample thread</a>
+          <div id="queueError" class="alert" role="alert" hidden></div>
+
+          <div class="sliders">
+            <p class="label">Strictness per label</p>
+            <p class="tiny muted">Lower a threshold to flag more comments. This changes the queue only, not the model.</p>
+            {% for lab in labels %}
+            <div class="slider">
+              <label for="thr-{{ lab }}">{{ lab.replace('_', ' ') }}</label>
+              <input type="range" id="thr-{{ lab }}" data-label="{{ lab }}" min="0.05" max="0.95" step="0.01" value="{{ '%.2f'|format(thresholds[lab]) }}">
+              <output for="thr-{{ lab }}">{{ '%.2f'|format(thresholds[lab]) }}</output>
+            </div>
+            {% endfor %}
+            <button type="button" class="link" id="resetThr">Reset to tuned thresholds</button>
+          </div>
+        </div>
+
+        <div class="queue__main panel reveal">
+          <div class="queue__bar">
+            <p id="queueSummary" class="muted">No file yet.</p>
+            <button type="button" class="btn btn--small btn--ghost" id="export" disabled>Export CSV</button>
+          </div>
+          <div class="table-wrap">
+            <table id="table">
+              <thead><tr><th>#</th><th>Comment</th><th>Top label</th><th>Score</th><th>Risk</th></tr></thead>
+              <tbody><tr class="placeholder"><td colspan="5">Upload a file to build the queue.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how" class="section">
+    <div class="wrap">
+      <header class="section__head reveal">
+        <p class="eyebrow">03 · How it works</p>
+        <h2>From a browser to the model and back</h2>
+      </header>
+      <ol class="pipeline reveal">
+        <li><span class="pipeline__n">1</span><h4>Browser</h4><p>This page sends the text as JSON or the file as a form upload.</p><code>templates/ · static/</code></li>
+        <li><span class="pipeline__n">2</span><h4>Flask route</h4><p>Checks the request and returns a message for bad input. Holds no model code.</p><code>app.py</code></li>
+        <li><span class="pipeline__n">3</span><h4>Inference module</h4><p>Cleans text the way training did, tokenises to {{ cfg.max_len }} tokens, applies the sigmoid and thresholds.</p><code>inference.py</code></li>
+        <li><span class="pipeline__n">4</span><h4>Model</h4><p>Fine-tuned {{ cfg.base_model }} with six sigmoid outputs, exported from Colab and loaded once from disk.</p><code>model/</code></li>
+      </ol>
+      <div class="facts reveal">
+        <div><h4>Trained on</h4><p>Jigsaw Toxic Comment Classification: Wikipedia talk-page comments. Labels CC0, text CC BY-SA 3.0.</p></div>
+        <div><h4>Labels</h4><p>{{ labels|join(', ') }}. A comment can carry several at once.</p></div>
+        <div><h4>Thresholds</h4><p>Chosen per label to maximise F1 on the validation split. The test set was not used.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIMITS -->
+  <section id="limits" class="section section--ink">
+    <div class="wrap limits">
+      <div class="reveal">
+        <p class="eyebrow">04 · Honest limits</p>
+        <h2>What it gets wrong</h2>
+      </div>
+      <ul class="limits__list reveal">
+        <li><b>Domain shift.</b> Trained on Wikipedia, so tweets, gaming slang and dialect are out of domain.</li>
+        <li><b>Identity terms.</b> Words like “gay” or “Muslim” appear often in toxic training comments, so neutral sentences that mention them can score high.</li>
+        <li><b>Quotation and counter-speech.</b> Someone quoting or rebutting hate can be flagged as hate.</li>
+        <li><b>Rare labels.</b> Threats are 0.3% of the training data, so threat scores are the least reliable.</li>
+        <li><b>English only.</b> Other languages produce scores that mean nothing.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <p>Triage · CMP-L016-0 Deep Learning Applications · University of Roehampton · 2026</p>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>window.TRIAGE = {labels: {{ labels|tojson }}, thresholds: {{ thresholds|tojson }}};</script>
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
