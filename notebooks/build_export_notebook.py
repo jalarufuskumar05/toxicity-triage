@@ -33,9 +33,13 @@ from pathlib import Path
 IN_COLAB = "google.colab" in sys.modules
 if IN_COLAB:
     !pip install -q datasets transformers scikit-learn safetensors
-    from google.colab import drive
-    drive.mount("/content/drive")
-    OUT_ROOT = Path("/content/drive/MyDrive/Toxicity-Triage")
+    try:   # Google Drive keeps checkpoints if the runtime disconnects
+        from google.colab import drive
+        drive.mount("/content/drive", timeout_ms=120000)
+        OUT_ROOT = Path("/content/drive/MyDrive/Toxicity-Triage")
+    except Exception as e:   # no Drive access: use the runtime's disk, download the zip at the end
+        print("Drive not mounted (", e, ") - saving to /content/Toxicity-Triage instead")
+        OUT_ROOT = Path("/content/Toxicity-Triage")
 else:
     OUT_ROOT = Path.cwd().parent if Path.cwd().name == "notebooks" else Path.cwd()
 
@@ -295,7 +299,8 @@ with open(zip_path, "rb") as f:
 print(zip_path, f"{Path(zip_path).stat().st_size / 1e6:.1f} MB")
 print("sha256:", h.hexdigest())
 if IN_COLAB:
-    print("Saved to Google Drive: MyDrive/Toxicity-Triage/triage-model.zip")"""))
+    from google.colab import files
+    files.download(zip_path)   # browser download; also kept on Drive when it is mounted"""))
 
 nb = nbf.v4.new_notebook(cells=cells, metadata={
     "kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"},
