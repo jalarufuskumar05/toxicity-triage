@@ -23,7 +23,7 @@ cells.append(md("""# Milestone 3: export the model for the application
 | `inference_config.json` | labels in output order, `max_len`, per-label thresholds, preprocessing, validation metrics, versions | the app must apply the same truncation and decisions |
 | `parity_reference.json` | probabilities for three fixed sentences, computed here after reloading from disk | the app's parity test compares against these |
 
-**Where it runs:** in Colab with a GPU (Runtime → Change runtime type → T4 GPU), outputs go to Google Drive under `MyDrive/Toxicity-Triage/`. The same notebook also runs locally on a CPU, where it trains on a subset so it finishes in reasonable time. The cell below records which one produced the artefacts.
+**Where it runs:** in Colab with a GPU (Runtime → Change runtime type → T4 GPU), outputs go to Google Drive under `MyDrive/Toxicity-Triage/` (or to the runtime disk if Drive is not connected), and the last cell downloads `triage-model.zip`. The same notebook also runs locally on a CPU, where it trains on a subset so it finishes in reasonable time. The cell below records which one produced the artefacts.
 
 **Test set:** not used here. It stays reserved for the final evaluation (Milestone 4)."""))
 

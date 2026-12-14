@@ -19,7 +19,7 @@ out = Path(__file__).resolve().parents[1] / "data" / "hatecheck_sample.csv"
 out.parent.mkdir(exist_ok=True)
 df = load_dataset("Paul/hatecheck", split="test").to_pandas()
 sample = (df[df["functionality"].isin(FUNCTIONALITIES)]
-          .groupby("functionality", group_keys=False)
-          .apply(lambda g: g.sample(min(PER_FUNCTIONALITY, len(g)), random_state=42)))
+          .groupby("functionality").sample(n=PER_FUNCTIONALITY, random_state=42)
+          .sort_values("functionality"))
 sample[["functionality", "test_case", "label_gold", "target_ident"]].to_csv(out, index=False)
 print(f"wrote {len(sample)} cases from {sample['functionality'].nunique()} functionalities to {out}")
